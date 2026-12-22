@@ -28,7 +28,7 @@
 #pragma semicolon 1
 #pragma newdecls required
 
-#define PLUGIN_VERSION "1.0.0"
+#define PLUGIN_VERSION "1.0.1"
 
 #define TEAM_T  2
 #define TEAM_CT 3
@@ -110,7 +110,8 @@ Action OnSay(int client, const char[] command, int argc)
 {
 	g_Line.Reset();
 
-	if (client > 0 && g_cvEnable.BoolValue && !IsFakeClient(client))
+	/* say can arrive from a client that is not connected or not in game yet. */
+	if (client > 0 && g_cvEnable.BoolValue && IsClientInGame(client) && !IsFakeClient(client))
 	{
 		g_Line.author = client;
 		for (int i = 1; i <= MaxClients; i++)
@@ -122,9 +123,9 @@ Action OnSay(int client, const char[] command, int argc)
 	return Plugin_Continue;
 }
 
-/* The game sends one SayText2 per recipient. The first one is read and
- * classified; the rest mark who already got the line, as long as they carry
- * the same format and text (other plugins may send chat with the same
+/* The game sends one SayText2 per recipient. The first one with a relayed
+ * format is stored; the rest mark who already got the line, as long as they
+ * carry the same format and text (other plugins may send chat with the same
  * author in between). */
 Action OnSayText2(UserMsg msg_id, BfRead msg, const int[] players, int playersNum, bool reliable, bool init)
 {
@@ -141,7 +142,8 @@ Action OnSayText2(UserMsg msg_id, BfRead msg, const int[] players, int playersNu
 	{
 		if (!ClassifyFormat(g_Line.author, format, g_Line.team))
 		{
-			g_Line.Reset(); /* alive chat, spectator team chat, no team yet or switched off */
+			/* Alive chat, spectator team chat, no team yet, switched off, or a
+			 * line another plugin sent with this author before the game's. */
 			return Plugin_Continue;
 		}
 

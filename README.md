@@ -13,7 +13,7 @@ Counter-Strike: Source only: it relies on the game's `Cstrike_Chat_*` chat forma
 
 ## Installation
 
-Download `umbrella-dead-chat-1.0.0.zip` from the latest release, extract it into the `cstrike/` folder and change map or run `sm plugins load umbrella_deadchat`. The config is created at `cfg/sourcemod/umbrella_deadchat.cfg`.
+Download `umbrella-dead-chat-1.0.1.zip` from the latest release, extract it into the `cstrike/` folder and change map or run `sm plugins load umbrella_deadchat`. The config is created at `cfg/sourcemod/umbrella_deadchat.cfg`.
 
 Tested on Counter-Strike: Source (Windows dedicated server, SourceMod 1.12).
 
